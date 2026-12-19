@@ -1,4 +1,3 @@
-cat << 'EOF' > index_optiplex.py
 import os
 import sys
 import sqlite3
@@ -125,7 +124,3 @@ def run_indexing():
 
 if __name__ == "__main__":
     run_indexing()
-EOF
-
-python3 index_optiplex.py
-
