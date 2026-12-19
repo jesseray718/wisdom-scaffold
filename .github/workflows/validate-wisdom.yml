@@ -13,45 +13,45 @@ jobs:
       - name: Validate JSON structure
         run: |
           python3 -c "
-import json, sys
+          import json, sys
 
-with open('wisdom/wisdom_corpus.json') as f:
-    corpus = json.load(f)
+          with open('wisdom/wisdom_corpus.json') as f:
+              corpus = json.load(f)
 
-errors = []
+          errors = []
 
-# Check required top-level keys
-required_keys = ['meta', 'foundation_layer', 'design_layer_permaculture', 'synergy_layer_buckminster_fuller']
-for key in required_keys:
-    if key not in corpus:
-        errors.append(f'Missing top-level key: {key}')
+          # Check required top-level keys
+          required_keys = ['meta', 'foundation_layer', 'design_layer_permaculture', 'synergy_layer_buckminster_fuller']
+          for key in required_keys:
+              if key not in corpus:
+                  errors.append(f'Missing top-level key: {key}')
 
-# Check meta fields
-if 'meta' in corpus:
-    meta = corpus['meta']
-    for field in ['version', 'license', 'principle']:
-        if field not in meta:
-            errors.append(f'Missing meta field: {field}')
+          # Check meta fields
+          if 'meta' in corpus:
+              meta = corpus['meta']
+              for field in ['version', 'license', 'principle']:
+                  if field not in meta:
+                      errors.append(f'Missing meta field: {field}')
 
-# Check all entries have IDs
-def check_ids(obj, path=''):
-    if isinstance(obj, list):
-        for i, item in enumerate(obj):
-            if isinstance(item, dict):
-                if 'id' not in item and 'source' in item:
-                    errors.append(f'{path}[{i}] missing id field')
-            check_ids(item, f'{path}[{i}]')
-    elif isinstance(obj, dict):
-        for k, v in obj.items():
-            check_ids(v, f'{path}.{k}')
+          # Check all entries have IDs
+          def check_ids(obj, path=''):
+              if isinstance(obj, list):
+                  for i, item in enumerate(obj):
+                      if isinstance(item, dict):
+                          if 'id' not in item and 'source' in item:
+                              errors.append(f'{path}[{i}] missing id field')
+                      check_ids(item, f'{path}[{i}]')
+              elif isinstance(obj, dict):
+                  for k, v in obj.items():
+                      check_ids(v, f'{path}.{k}')
 
-check_ids(corpus)
+          check_ids(corpus)
 
-if errors:
-            print('❌ Validation errors:')
-            for e in errors:
-                print(f'  - {e}')
-            sys.exit(1)
-else:
-            print('✅ All wisdom entries valid')
-"
+          if errors:
+                      print('❌ Validation errors:')
+                      for e in errors:
+                          print(f'  - {e}')
+                      sys.exit(1)
+          else:
+                      print('✅ All wisdom entries valid')
+          "
