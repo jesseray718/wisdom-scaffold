@@ -1,54 +1,11 @@
 
-all_notes_repos.db
-# Audit Logs & Local Overrides
-audit_prompt.txt
-autonomous_daemon.log
-autonomous_ledger.jsonl
-autonomous_report.json
-autonomous_snapshot.json
-backups/
-*.bin
-context_bridge/context.json
-# Core Exclusions
-data/
-*.db
-*.db-shm
-*.db-wal
-ENDOFBRIDGE
-fair/*.jsonl
-*.gguf
-*.key
-# Large Binaries
-ledger/live
-# Local Databases & Secrets Vaults
-# Local Environment & Python Caches
-*.log
-logs/
-meta_hub/
-*.pem
-*.pt
-*.pth
-*.pyc
-__pycache__
+# --- openroot/sqlite/venv hygiene (staged overhaul) ---
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
 __pycache__/
-*.pyo
-# Python Cache
-quarantine/
-secrets_vault.db
-session_seeds
-*.sqlite3
-.ssh
-# Submodules
-.syncthing.*.tmp
-vendor_archive/
+*.py[cod]
 .venv/
-
-!context_bridge/context.json
-# hygiene 2026-09-12
-*.egg-info/
-*.bak
-__pycache__/
-*.db
-.aider*
-*.sqlite
-build/
+venv/
+*.zim
+*.gguf
